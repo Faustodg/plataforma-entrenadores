@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agustín — Personal Trainer de élite. Transformación física, entrenamiento personalizado y nutrición. Resultados garantizados.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Agustín | Personal Trainer de Élite</title>
+  <link rel="stylesheet" href="styless.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Premium fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"  id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Mobile menu overlay -->
+  <div class="nav-mobile__overlay" id="navOverlay"></div>
+
+  <!-- =====================================================
+       NAVIGATION
+  ====================================================== -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="navbar__inner">
+      <a href="#inicio" class="navbar__logo">
+        <i class="fas fa-dumbbell"></i>
+        AGUSTÍN<span class="highlight">FIT</span>
+      </a>
+
+      <div class="nav-desktop">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#transformaciones">Resultados</a>
+        <a href="#sobre-mi">Sobre Mí</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </div>
+
+      <button class="nav-hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <nav class="nav-mobile" id="navMobile" aria-label="Menú móvil">
+    <a href="#inicio"          data-mobile-link>Inicio</a>
+    <a href="#servicios"       data-mobile-link>Servicios</a>
+    <a href="#transformaciones"data-mobile-link>Resultados</a>
+    <a href="#sobre-mi"        data-mobile-link>Sobre Mí</a>
+    <a href="#testimonios"     data-mobile-link>Testimonios</a>
+    <a href="#faq"             data-mobile-link>FAQ</a>
+    <a href="#contacto"        data-mobile-link>Contacto</a>
+    <a href="#contacto" class="nav-mobile__cta" data-mobile-link>Agendar Consulta</a>
+  </nav>
+
+  <!-- Admin FAB -->
+  <button class="admin-fab" id="adminBtn" aria-label="Abrir panel de administración">
+    <i class="fas fa-cog"></i>Admin
+  </button>
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+  <section id="inicio" class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg">
+      <div class="hero__particle hero__particle--1"></div>
+      <div class="hero__particle hero__particle--2"></div>
+      <div class="hero__particle hero__particle--3"></div>
+      <div class="hero__particle hero__particle--4"></div>
+    </div>
+
+    <div class="hero__content">
+      <span class="hero__badge">
+        <i class="fas fa-certificate"></i>
+        Personal Trainer Certificado
+      </span>
+
+      <h1 id="hero-title" class="hero__title">
+        Transformá Tu Cuerpo
+        <span class="highlight">Dominá Tu Mente</span>
+      </h1>
+
+      <p class="hero__sub">
+        Entrenamiento 100% personalizado, adaptado a tu nivel y tus objetivos.
+        Perdé peso, ganá músculo o llevá tu rendimiento al siguiente nivel.
+      </p>
+
+      <div class="hero__cta">
+        <a href="#contacto" class="btn btn--primary">
+          <i class="fas fa-rocket"></i> Empezar Ahora
+        </a>
+        <a href="#servicios" class="btn btn--ghost">
+          <i class="fas fa-search"></i> Ver Servicios
+        </a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="500"><sup>+</sup>0</span>
+          <span class="hero__stat-label">Clientes Transformados</span>
+        </div>
+        <div class="hero__stat-div"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="8"><sup>+</sup>0</span>
+          <span class="hero__stat-label">Años de Experiencia</span>
+        </div>
+        <div class="hero__stat-div"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="98"><sup>%</sup>0</span>
+          <span class="hero__stat-label">Satisfacción</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       PARALLAX DIVIDER
+  ====================================================== -->
+  <div class="parallax-divider" aria-hidden="true">
+    <div class="parallax-divider__bg"></div>
+    <div class="parallax-divider__content">
+      No hay excusas &mdash; <em>sólo resultados</em>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       SERVICES
+  ====================================================== -->
+  <section id="servicios" class="services" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Servicios</span>
+        <h2 id="services-heading" class="section-heading">Programas Hechos<br>Para Vos</h2>
+        <p class="section-sub">Sin fórmulas genéricas. Cada programa está diseñado exclusivamente para tus objetivos, tu nivel y tu tiempo disponible.</p>
+      </div>
+
+      <div class="services__grid">
+        <!-- Card 1 -->
+        <article class="service-card reveal">
+          <span class="service-card__popular"><i class="fas fa-star"></i> Más Elegido</span>
+          <i class="fas fa-dumbbell" style="font-size:1.6rem;color:var(--primary);margin-bottom:var(--s-4);"></i>
+          <h3>Entrenamiento Personal</h3>
+          <p>Sesiones uno a uno, completamente adaptadas. Técnica correcta, seguimiento completo y motivación constante.</p>
+          <ul class="service-card__features">
+            <li><i class="fas fa-check"></i> Plan personalizado</li>
+            <li><i class="fas fa-check"></i> Técnica garantizada</li>
+            <li><i class="fas fa-check"></i> Seguimiento de progreso</li>
+            <li><i class="fas fa-check"></i> Motivación constante</li>
+          </ul>
+          <div class="service-card__price">
+            <span class="p-currency">$</span>
+            <span class="p-value">15.000</span>
+            <span class="p-period">/mes</span>
+          </div>
+        </article>
+
+        <!-- Card 2 — Featured -->
+        <article class="service-card featured reveal">
+          <span class="service-card__popular"><i class="fas fa-crown"></i> Transformación Total</span>
+          <i class="fas fa-fire" style="font-size:1.6rem;color:var(--primary);margin-bottom:var(--s-4);"></i>
+          <h3>Programa Integral</h3>
+          <p>El paquete completo: entrenamiento + nutrición + seguimiento diario. Resultados visibles garantizados.</p>
+          <ul class="service-card__features">
+            <li><i class="fas fa-check"></i> Plan de entrenamiento completo</li>
+            <li><i class="fas fa-check"></i> Plan nutricional personalizado</li>
+            <li><i class="fas fa-check"></i> WhatsApp 24 / 7</li>
+            <li><i class="fas fa-check"></i> Videos de ejercicios</li>
+            <li><i class="fas fa-check"></i> Ajustes semanales</li>
+          </ul>
+          <div class="service-card__price">
+            <span class="p-currency">$</span>
+            <span class="p-value">25.000</span>
+            <span class="p-period">/mes</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="service-card reveal">
+          <i class="fas fa-apple-alt" style="font-size:1.6rem;color:var(--primary);margin-bottom:var(--s-4);"></i>
+          <h3>Asesoría Nutricional</h3>
+          <p>Planes alimenticios realistas. Sin dietas extremas, sin hambre. Aprendé a comer bien para siempre.</p>
+          <ul class="service-card__features">
+            <li><i class="fas fa-check"></i> Cálculo calórico exacto</li>
+            <li><i class="fas fa-check"></i> Recetas saludables</li>
+            <li><i class="fas fa-check"></i> Lista de compras</li>
+            <li><i class="fas fa-check"></i> Educación alimentaria</li>
+          </ul>
+          <div class="service-card__price">
+            <span class="p-currency">$</span>
+            <span class="p-value">12.000</span>
+            <span class="p-period">/mes</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="service-card reveal">
+          <i class="fas fa-laptop-code" style="font-size:1.6rem;color:var(--primary);margin-bottom:var(--s-4);"></i>
+          <h3>Rutinas Online</h3>
+          <p>Entrená desde cualquier lugar con programas diseñados específicamente para vos y correcciones por videollamada.</p>
+          <ul class="service-card__features">
+            <li><i class="fas fa-check"></i> Videos explicativos</li>
+            <li><i class="fas fa-check"></i> Correcciones en tiempo real</li>
+            <li><i class="fas fa-check"></i> Horario flexible</li>
+            <li><i class="fas fa-check"></i> Desde cualquier lugar</li>
+          </ul>
+          <div class="service-card__price">
+            <span class="p-currency">$</span>
+            <span class="p-value">18.000</span>
+            <span class="p-period">/mes</span>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="service-card reveal">
+          <i class="fas fa-users" style="font-size:1.6rem;color:var(--primary);margin-bottom:var(--s-4);"></i>
+          <h3>Entrenamiento Grupal</h3>
+          <p>Sesiones dinámicas y motivadoras en grupos reducidos. Ideales para quienes entrenan mejor con la energía de otros.</p>
+          <ul class="service-card__features">
+            <li><i class="fas fa-check"></i> Grupos de máximo 6 personas</li>
+            <li><i class="fas fa-check"></i> Ambiente de alta energía</li>
+            <li><i class="fas fa-check"></i> Precios accesibles</li>
+            <li><i class="fas fa-check"></i> Horarios variados</li>
+          </ul>
+          <div class="service-card__price">
+            <span class="p-currency">$</span>
+            <span class="p-value">8.000</span>
+            <span class="p-period">/mes</span>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="service-card reveal">
+          <i class="fas fa-trophy" style="font-size:1.6rem;color:var(--primary);margin-bottom:var(--s-4);"></i>
+          <h3>Preparación Deportiva</h3>
+          <p>Programas de alto rendimiento para competencias, pruebas físicas o marcas personales. Periodización científica.</p>
+          <ul class="service-card__features">
+            <li><i class="fas fa-check"></i> Evaluación inicial completa</li>
+            <li><i class="fas fa-check"></i> Periodización avanzada</li>
+            <li><i class="fas fa-check"></i> Seguimiento de métricas</li>
+            <li><i class="fas fa-check"></i> Nutrición de competición</li>
+          </ul>
+          <div class="service-card__price">
+            <span class="p-currency">$</span>
+            <span class="p-value">30.000</span>
+            <span class="p-period">/mes</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       GALLERY
+  ====================================================== -->
+  <section class="gallery" id="galeria" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Galería</span>
+        <h2 id="gallery-heading" class="section-heading">Rincones<br>Del GYM</h2>
+        <p class="section-sub">Un vistazo al espacio donde se forjan los resultados.</p>
+      </div>
+
+      <div class="gallery__grid">
+        <div class="gallery__item reveal">
+          <div class="gallery__item-bg" style="background:linear-gradient(160deg,#1c0808,#3a1010);">
+            <i class="fas fa-dumbbell"></i>
+          </div>
+          <span class="gallery__item__label">Zona de Fuerza</span>
+        </div>
+        <div class="gallery__item gallery__item--wide reveal">
+          <div class="gallery__item-bg" style="background:linear-gradient(160deg,#0d1a0a,#162010);">
+            <i class="fas fa-running"></i>
+          </div>
+          <span class="gallery__item__label">Cardio & Cardio High Intensity</span>
+        </div>
+        <div class="gallery__item reveal">
+          <div class="gallery__item-bg" style="background:linear-gradient(160deg,#0a0a18,#101028);">
+            <i class="fas fa-person-running"></i>
+          </div>
+          <span class="gallery__item__label">Functional Zone</span>
+        </div>
+        <div class="gallery__item gallery__item--tall reveal">
+          <div class="gallery__item-bg" style="background:linear-gradient(160deg,#181008,#2a1c0a);">
+            <i class="fas fa-weight"></i>
+          </div>
+          <span class="gallery__item__label">Pesas Libres</span>
+        </div>
+        <div class="gallery__item reveal">
+          <div class="gallery__item-bg" style="background:linear-gradient(160deg,#080818,#0e0e28);">
+            <i class="fas fa-yin-yang"></i>
+          </div>
+          <span class="gallery__item__label">Recovery & Flex</span>
+        </div>
+        <div class="gallery__item reveal">
+          <div class="gallery__item-bg" style="background:linear-gradient(160deg,#120810,#2a0c16);">
+            <i class="fas fa-heart-pulse"></i>
+          </div>
+          <span class="gallery__item__label">Seguimiento Pro</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       ABOUT
+  ====================================================== -->
+  <section id="sobre-mi" class="about" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="about__grid">
+
+        <!-- Photo -->
+        <div class="about__photo reveal-left">
+          <div class="about__photo-frame">
+            <i class="fas fa-user-astronaut"></i>
+          </div>
+          <div class="about__photo-badge">
+            <i class="fas fa-award"></i>
+            Mejor Trainer<br>2024
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="about__text reveal-right">
+          <span class="section-label">Sobre Mí</span>
+          <h2 id="about-heading" class="section-heading">Conocé a Tu<br>Entrenador</h2>
+          <p class="about__lead">Hola, soy <strong>Agustín</strong>, tu Personal Trainer de élite.</p>
+          <p class="about__body">
+            Con más de <strong>8 años de experiencia</strong> en el mundo del fitness y competencias deportivas a nivel nacional, mi misión es ayudarte a alcanzar tu mejor versión.
+          </p>
+          <p class="about__body">
+            No creo en fórmulas mágicas. Creo en el trabajo duro, la consistencia y un enfoque 100% científico. Cada plan que diseño está basado en evidencia, periodizado y adaptado exclusivamente a vos.
+          </p>
+
+          <div class="about__certs">
+            <div class="cert-card"><i class="fas fa-certificate"></i><span>Entrenamiento Personal</span></div>
+            <div class="cert-card"><i class="fas fa-apple-alt"></i><span>Nutrición Deportiva</span></div>
+            <div class="cert-card"><i class="fas fa-heartbeat"></i><span>Primeros Auxilios</span></div>
+            <div class="cert-card"><i class="fas fa-graduation-cap"></i><span>Ciencias del Ejercicio</span></div>
+          </div>
+
+          <div class="about__cta">
+            <a href="#contacto" class="btn btn--primary">
+              <i class="fas fa-comments"></i> Hablemos
+            </a>
+            <a href="#testimonios" class="btn btn--ghost">
+              <i class="fas fa-quote-right"></i> Ver Testimonios
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       TRANSFORMATIONS (Before / After)
+  ====================================================== -->
+  <section id="transformaciones" class="transform" aria-labelledby="transform-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Resultados Reales</span>
+        <h2 id="transform-heading" class="section-heading">Transformaciones<br>Que Hablan Por Sí Solas</h2>
+        <p class="section-sub">Estos son algunos de los cambios que lograron mis clientes. Cada uno con su historia, esfuerzo y disciplina.</p>
+      </div>
+
+      <div class="ba-slider">
+
+        <!-- Before -->
+        <div class="ba-card ba-card--before reveal-left">
+          <div class="ba-card__label"><i class="fas fa-arrow-left"></i> Antes</div>
+          <div class="ba-card__body"><i class="fas fa-user"></i></div>
+          <div class="ba-card__meta">
+            <div>
+              <div class="ba-card__name">Martín R. — Coach</div>
+              <div class="ba-card__diff" style="color:var(--gray-500);font-size:.78rem;">Peso inicial: 92 kg</div>
+            </div>
+            <span class="ba-card__diff">&minus;18 kg</span>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="ba-card ba-card--after reveal-right">
+          <div class="ba-card__label"><i class="fas fa-check"></i> Después</div>
+          <div class="ba-card__body"><i class="fas fa-user-check"></i></div>
+          <div class="ba-card__meta">
+            <div>
+              <div class="ba-card__name">Martín R. — Coach</div>
+              <div class="ba-card__diff" style="color:var(--gray-500);font-size:.78rem;">Peso final: 74 kg</div>
+            </div>
+            <span class="ba-card__diff" style="color:var(--accent);">12 semanas</span>
+          </div>
+        </div>
+
+        <!-- Before -->
+        <div class="ba-card ba-card--before reveal-left">
+          <div class="ba-card__label"><i class="fas fa-arrow-left"></i> Antes</div>
+          <div class="ba-card__body"><i class="fas fa-user"></i></div>
+          <div class="ba-card__meta">
+            <div>
+              <div class="ba-card__name">Laura G. — Diseñadora</div>
+              <div class="ba-card__diff" style="color:var(--gray-500);font-size:.78rem;">Peso inicial: 78 kg</div>
+            </div>
+            <span class="ba-card__diff">&minus;14 kg</span>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="ba-card ba-card--after reveal-right">
+          <div class="ba-card__label"><i class="fas fa-check"></i> Después</div>
+          <div class="ba-card__body"><i class="fas fa-user-check"></i></div>
+          <div class="ba-card__meta">
+            <div>
+              <div class="ba-card__name">Laura G. — Diseñadora</div>
+              <div class="ba-card__diff" style="color:var(--gray-500);font-size:.78rem;">Peso final: 64 kg</div>
+            </div>
+            <span class="ba-card__diff" style="color:var(--accent);">5 meses</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       STATS BAR
+  ====================================================== -->
+  <div class="stats-bar" aria-label="Estadísticas">
+    <div class="container">
+      <div class="stats-bar__grid">
+        <div class="stat-mega reveal">
+          <i class="fas fa-fire"></i>
+          <div class="stat-mega__num" data-count="15000">0<sup>+</sup></div>
+          <div class="stat-mega__label">kg Perdidos por Clientes</div>
+        </div>
+        <div class="stat-mega reveal">
+          <i class="fas fa-dumbbell"></i>
+          <div class="stat-mega__num" data-count="8000">0<sup>+</sup></div>
+          <div class="stat-mega__label">kg Ganados en Músculo</div>
+        </div>
+        <div class="stat-mega reveal">
+          <i class="fas fa-medal"></i>
+          <div class="stat-mega__num" data-count="50">0<sup>+</sup></div>
+          <div class="stat-mega__label">Atletas Competidores</div>
+        </div>
+        <div class="stat-mega reveal">
+          <i class="fas fa-calendar-check"></i>
+          <div class="stat-mega__num" data-count="8">0<sup>+</sup></div>
+          <div class="stat-mega__label">Años Acompañando Vidas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       TESTIMONIALS
+  ====================================================== -->
+  <section id="testimonios" class="testimonials" aria-labelledby="testi-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Testimonios</span>
+        <h2 id="testi-heading" class="section-heading">Lo Que Dicen<br>Mis Clientes</h2>
+        <p class="section-sub">Resultados reales. Historias reales. Gente de verdad que cambió sus vidas.</p>
+      </div>
+
+      <div class="testimonials__grid">
+
+        <article class="testi-card reveal">
+          <div class="testi-card__stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-card__text">
+            "En 3 meses perdí 15 kg. No me sentí solo en ningún momento. El enfoque realista de Agustín fue la clave para que los resultados se mantuvieran."
+          </p>
+          <div class="testi-card__footer">
+            <div class="testi-card__avatar">M</div>
+            <div>
+              <div class="testi-card__name">Martín Rodríguez</div>
+              <div class="testi-card__result">-15 kg en 3 meses</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card reveal">
+          <div class="testi-card__stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-card__text">
+            "Logré mi primera media maratón gracias a él. Su periodización y método científico son implacables. Ahora entreno mi tercera maratón."
+          </p>
+          <div class="testi-card__footer">
+            <div class="testi-card__avatar">L</div>
+            <div>
+              <div class="testi-card__name">Laura González</div>
+              <div class="testi-card__result">Media Maratón completada</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testi-card reveal">
+          <div class="testi-card__stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testi-card__text">
+            "Después de años intentando, gané masa muscular de calidad. Las marcas personales mejoraron un 40% en 6 meses. El mejor coach con el que trabajé."
+          </p>
+          <div class="testi-card__footer">
+            <div class="testi-card__avatar">C</div>
+            <div>
+              <div class="testi-card__name">Carlos Pérez</div>
+              <div class="testi-card__result">+8 kg músculo / 6 meses</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       FAQ
+  ====================================================== -->
+  <section id="faq" class="faq" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">FAQ</span>
+        <h2 id="faq-heading" class="section-heading">Preguntas<br>Frecuentes</h2>
+        <p class="section-sub">Las respuestas a las dudas más comunes antes de empezar.</p>
+      </div>
+
+      <div class="faq__list">
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            ¿Cuántas veces a la semana tengo que entrenar?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Depende de tus objetivos. Generalmente recomiendo entre 3 y 5 sesiones por semana para resultados óptimos. En la consulta inicial diseñamos el plan perfecto para vos, respetando tu disponibilidad.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            ¿Necesito experiencia previa?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-a" role="region">
+            <p>¡Para nada! Trabajo con personas de todos los niveles: desde principiantes absolutos que nunca tocaron una pesa, hasta atletas profesionales. Cada plan se adapta a tu punto de partida.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            ¿Qué incluye el plan nutricional?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Cálculo calórico y de macros exactos, plan de comidas personalizado, lista de compras, recetas variadas y ajustes semanales según cómo tu cuerpo va evolucionando.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            ¿Cómo es el seguimiento?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-a" role="region">
+            <p>Tengo WhatsApp disponible para mis clientes. Envío chequeos semanales, reviso tu evolución y hago ajustes al plan en tiempo real para que siempre estés avanzando.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">
+            ¿Cuál es el plan más recomendado?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-a" role="region">
+            <p>El <strong>Programa Integral</strong> es el más elegido, porque combina entrenamiento + nutrición + seguimiento. Podés probar el plan básico primero y actualizarlo cuando quieras darle todo.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       CONTACT
+  ====================================================== -->
+  <section id="contacto" class="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Contacto</span>
+        <h2 id="contact-heading" class="section-heading">¿Listo Para<br>Transformarte?</h2>
+        <p class="section-sub">El mejor momento para empezar fue ayer. El segundo mejor momento es ahora.</p>
+      </div>
+
+      <div class="contact__grid">
+        <!-- Info column -->
+        <div class="contact__intro reveal-left">
+          <div class="contact__info">
+            <div class="contact__info-item"><i class="fas fa-map-marker-alt"></i> Zona Norte, Buenos Aires</div>
+            <div class="contact__info-item"><i class="fas fa-clock"></i> Lun a Sáb — 6:00 a 21:00</div>
+            <div class="contact__info-item"><i class="fas fa-envelope"></i> agustin@fitpro.com</div>
+          </div>
+
+          <div class="contact__socials">
+            <a href="https://wa.me/5491112345678" target="_blank" rel="noopener" class="social-btn" data-platform="whatsapp">
+              <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://instagram.com"    target="_blank" rel="noopener" class="social-btn" data-platform="instagram">
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://facebook.com"    target="_blank" rel="noopener" class="social-btn" data-platform="facebook">
+              <i class="fab fa-facebook-f"></i> Facebook
+            </a>
+          </div>
+        </div>
+
+        <!-- Form column -->
+        <div class="contact-form-card reveal-right">
+          <h3>Agendá Tu Consulta Gratis</h3>
+          <form class="contact-form" id="contactForm" novalidate>
+
+            <div class="form-group">
+              <label class="form-label" for="name">Nombre</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="Tu nombre completo" required>
+              <span class="form-error-msg" id="name-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required>
+              <span class="form-error-msg" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Teléfono</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+54 9 11 1234 5678">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="goal">Tu Objetivo</label>
+              <select id="goal" name="goal" class="form-select">
+                <option value="">Seleccioná una opción</option>
+                <option value="perder-peso">Perder peso</option>
+                <option value="ganar-musculo">Ganar músculo</option>
+                <option value="rendimiento">Rendimiento deportivo</option>
+                <option value="salud">Salud general</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Mensaje</label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="Contame sobre vos y tus objetivos..." rows="4"></textarea>
+            </div>
+
+            <div class="form-success-msg" id="formSuccess">
+              <i class="fas fa-check-circle"></i> &nbsp;¡Gracias! Te contactaré a la brevedad.
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              <i class="fas fa-paper-plane"></i>
+              <span>Enviar Mensaje</span>
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-divider"></div>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__top">
+        <div>
+          <div class="footer__brand-name">AGUSTÍN<span>FIT</span></div>
+          <p class="footer__tagline">Transformando vidas,<br>un entrenamiento a la vez.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="footer__social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Servicios</div>
+          <a href="#servicios">Entrenamiento Personal</a>
+          <a href="#servicios">Programa Integral</a>
+          <a href="#servicios">Nutrición Deportiva</a>
+          <a href="#servicios">Rutinas Online</a>
+          <a href="#servicios">Preparación Deportiva</a>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Empresa</div>
+          <a href="#sobre-mi">Sobre Mí</a>
+          <a href="#testimonios">Testimonios</a>
+          <a href="#transformaciones">Resultados</a>
+          <a href="#faq">Preguntas Frecuentes</a>
+        </div>
+
+        <div class="footer__col">
+          <div class="footer__col-title">Contacto</div>
+          <span>Zona Norte, Buenos Aires</span>
+          <span>Lun—Sáb · 6:00 a 21:00</span>
+          <a href="mailto:agustin@fitpro.com">agustin@fitpro.com</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__bottom-text">© 2026 Agustín Personal Trainer. Todos los derechos reservados.</p>
+        <p class="footer__bottom-text" style="color:var(--gray-600);font-size:.72rem;">Los resultados pueden variar según el compromiso individual.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/5491112345678" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- =====================================================
+       ADMIN MODAL
+  ====================================================== -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true"></div>
+  <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-header">
+      <h2 id="modal-title">Acceso Administrador</h2>
+      <button class="modal-close" id="closeModal" aria-label="Cerrar modal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-error" id="loginError"></div>
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="adminPass">Contraseña</label>
+        <div style="position:relative;">
+          <i class="fas fa-lock left-icon"></i>
+          <input type="password" id="adminPass" name="password" class="form-input" placeholder="Ingrese su contraseña" required autocomplete="current-password">
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="loginSubmitBtn">
+        <i class="fas fa-sign-in-alt"></i>
+        <span>Iniciar Sesión</span>
+      </button>
+    </form>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

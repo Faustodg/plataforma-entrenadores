@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Sistema de diseño. Parte de la paleta de la landing original (rojo + dorado
+   sobre negro), con los grises corregidos para cumplir contraste AA. */
+@theme {
+  /* Superficies */
+  --color-fondo: #0a0a0a;
+  --color-superficie: #141414;
+  --color-superficie-alta: #1c1c1c;
+  --color-borde: #2a2a2a;
+  --color-borde-fuerte: #3d3d3d;
+
+  /* Texto (contraste sobre --color-superficie: 16:1, 7.5:1, 4.9:1) */
+  --color-texto: #f2f2f2;
+  --color-texto-suave: #a8a8a8;
+  --color-texto-tenue: #858585;
+
+  /* Marca. "primario" para acentos y texto grande; "primario-fuerte" para
+     rellenos con texto blanco encima (contraste 5:1). */
+  --color-primario: #ef233c;
+  --color-primario-fuerte: #d91e36;
+  --color-primario-hover: #c2162d;
+  --color-primario-suave: #ef233c1f;
+  --color-acento: #f4c430;
+
+  /* Estados */
+  --color-exito: #34d27b;
+  --color-exito-suave: #34d27b1f;
+  --color-alerta: #f4c430;
+  --color-alerta-suave: #f4c4301f;
+  --color-error: #ff6b6b;
+  --color-error-suave: #ff6b6b1f;
+
+  --font-sans: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Black", sans-serif;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-primario-fuerte);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
