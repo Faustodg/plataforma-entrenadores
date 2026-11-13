@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { salir } from "@/app/(auth)/acciones";
 import { Boton } from "@/components/ui/boton";
 import { MARCA } from "@/lib/marca";
+import { AvisoSuscripcion } from "./aviso-suscripcion";
 import { NavPanel } from "./nav-panel";
 
 // Marco común del panel. Es estático: la verificación de sesión y los datos
@@ -28,6 +29,11 @@ export default function LayoutPanel({ children }: LayoutProps<"/panel">) {
           </form>
         </div>
       </header>
+
+      {/* Depende de la sesión: se resuelve aparte, sin frenar la página. */}
+      <Suspense>
+        <AvisoSuscripcion />
+      </Suspense>
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:px-6 sm:pb-10 print:max-w-none print:p-0">
         {children}

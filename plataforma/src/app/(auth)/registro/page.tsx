@@ -8,7 +8,7 @@ export default function PaginaRegistro() {
   return (
     <>
       <h1 className="text-2xl font-bold">Creá tu cuenta</h1>
-      <p className="mt-1 mb-6 text-texto-suave">Para entrenadores. Gratis para empezar.</p>
+      <p className="mt-1 mb-6 text-texto-suave">Para entrenadores. 14 días de prueba gratis, sin tarjeta.</p>
       <FormularioAuth modo="registro" />
       <p className="mt-6 text-sm text-texto-suave">
         ¿Ya tenés cuenta?{" "}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import CargandoPanel from "@/app/panel/loading";
 import { Tarjeta } from "@/components/ui/tarjeta";
@@ -8,7 +9,7 @@ import { FormularioPerfil } from "./formulario-perfil";
 export const metadata: Metadata = { title: "Perfil" };
 
 async function Contenido() {
-  const { supabase } = await requerirEntrenador();
+  const { supabase } = await requerirEntrenador({ permitirVencida: true });
   const { data, error } = await supabase
     .from("entrenadores")
     .select("nombre, titulo, telefono, email")
@@ -28,7 +29,12 @@ async function Contenido() {
   return (
     <>
       <h1 className="text-2xl font-bold">Tu perfil</h1>
-      <p className="mt-1 mb-6 text-sm text-texto-suave">Cuenta: {data.email}</p>
+      <p className="mt-1 mb-6 text-sm text-texto-suave">
+        Cuenta: {data.email} ·{" "}
+        <Link href="/panel/suscripcion" className="font-semibold text-texto underline">
+          Tu suscripción
+        </Link>
+      </p>
       <FormularioPerfil
         inicial={{
           nombre: data.nombre ?? "",

@@ -13,7 +13,7 @@ export async function guardarPerfil(
   _previo: EstadoPerfil,
   datos: FormData,
 ): Promise<EstadoPerfil> {
-  const { supabase, usuario } = await requerirEntrenador();
+  const { supabase, usuario } = await requerirEntrenador({ permitirVencida: true });
 
   const texto = (campo: string, max: number) =>
     String(datos.get(campo) ?? "").trim().slice(0, max);

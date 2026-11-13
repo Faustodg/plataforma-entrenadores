@@ -8,7 +8,7 @@ import { crearBase } from "./entorno.mjs";
 const TABLAS = [
   "entrenadores", "alumnos", "alumno_accesos", "ejercicios", "rutinas",
   "rutina_dias", "rutina_ejercicios", "entrenamientos", "entrenamiento_series",
-  "mediciones", "planes", "membresias", "pagos",
+  "mediciones", "planes", "membresias", "pagos", "suscripcion_pagos",
 ];
 
 let db;
@@ -98,7 +98,9 @@ test("la lista de tablas del test está completa", async () => {
 
 test("Ana ve sus propios datos", async () => {
   await como(id.ana, async () => {
-    for (const t of TABLAS.filter((t) => t !== "alumno_accesos")) {
+    // alumno_accesos no se lee directamente y Ana todavía no tiene pagos.
+    const sinFilas = ["alumno_accesos", "suscripcion_pagos"];
+    for (const t of TABLAS.filter((t) => !sinFilas.includes(t))) {
       const { n } = await uno(`select count(*)::int as n from public.${t}`);
       assert.ok(n >= 1, `Ana debería ver filas en ${t}`);
     }
