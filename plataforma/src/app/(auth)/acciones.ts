@@ -105,7 +105,9 @@ export async function ingresar(
 export async function salir() {
   if (SUPABASE_CONFIGURADO) {
     const supabase = await crearClienteServidor();
-    await supabase.auth.signOut();
+    // "local": cierra solo esta sesión. Por defecto Supabase cierra la sesión
+    // en todos los dispositivos del usuario.
+    await supabase.auth.signOut({ scope: "local" });
   }
   redirect("/ingresar");
 }

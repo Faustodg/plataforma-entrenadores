@@ -1,0 +1,11 @@
+[
+  { "id": "01-inicio", "voz": "¿Seguís armando las rutinas a mano y mandándolas por WhatsApp? Te muestro una forma más simple." },
+  { "id": "02-alumno", "voz": "Primero cargás a tu alumno. Nombre, objetivo y su WhatsApp. Un minuto, y listo." },
+  { "id": "03-rutina", "voz": "Después armás la rutina igual que en tu planilla: grupo muscular, ejercicio, series, repeticiones y descanso. Y cuando agregás otro ejercicio, ya viene con los valores del anterior." },
+  { "id": "04-hoja", "voz": "Con un toque tenés la hoja lista, con tu nombre, para descargar en PDF. Se acabó diseñarla a mano." },
+  { "id": "05-link", "voz": "A cada alumno le mandás su link por WhatsApp. No instala nada y no tiene que crear una cuenta." },
+  { "id": "06-celular", "voz": "Desde el celular ve su rutina y anota lo que hizo. La próxima vez ya aparece cargado: si repitió, guarda con un toque." },
+  { "id": "07-seguimiento", "voz": "Y vos ves quién entrenó y cómo se sintió, sin tener que preguntarle." },
+  { "id": "08-precios", "voz": "Probalo catorce días gratis, sin tarjeta. Después, veinte mil pesos por mes, con alumnos ilimitados." },
+  { "id": "09-cierre", "voz": "Menos planillas, más tiempo para entrenar." }
+]
