@@ -14,7 +14,10 @@ import {
   type Alumno,
 } from "@/lib/alumnos";
 import { requerirEntrenador } from "@/lib/sesion";
-import { cambiarEstado } from "../acciones";
+import { headers } from "next/headers";
+import { MARCA } from "@/lib/marca";
+import { cambiarEstado, regenerarAcceso } from "../acciones";
+import { AccesoAlumno } from "./acceso-alumno";
 import { Suspense } from "react";
 import CargandoPanel from "@/app/panel/loading";
 
@@ -50,6 +53,33 @@ async function Contenido({ params }: PageProps<"/panel/alumnos/[id]">) {
     .order("creado_en", { ascending: false });
   const activa = rutinas.data?.find((r) => r.estado === "activa");
   const anteriores = rutinas.data?.filter((r) => r.estado === "archivada") ?? [];
+
+  // Últimos entrenamientos registrados (por el alumno o en una sesión).
+  const entrenamientos = await supabase
+    .from("entrenamientos")
+    .select("id, fecha, notas, dia_id")
+    .eq("alumno_id", id)
+    .order("fecha", { ascending: false })
+    .order("creado_en", { ascending: false })
+    .limit(10);
+  const idsDias = [
+    ...new Set((entrenamientos.data ?? []).map((e) => e.dia_id).filter(Boolean)),
+  ];
+  const diasEntrenados = idsDias.length
+    ? await supabase.from("rutina_dias").select("id, nombre").in("id", idsDias)
+    : null;
+  const nombreDia = new Map(
+    (diasEntrenados?.data ?? []).map((d) => [d.id as string, d.nombre as string]),
+  );
+
+  // Link del portal del alumno (se crea la primera vez que se abre su perfil).
+  const acceso =
+    alumno.estado === "baja"
+      ? null
+      : await supabase.rpc("obtener_acceso_alumno", { p_alumno_id: id });
+  const cabeceras = await headers();
+  const origen = `${cabeceras.get("x-forwarded-proto") ?? "http"}://${cabeceras.get("host")}`;
+  const enlacePortal = acceso?.data ? `${origen}/a/${acceso.data as string}` : null;
 
   const whatsapp = enlaceWhatsApp(alumno.telefono);
   const { texto, tono } = ETIQUETA_ESTADO[alumno.estado];
@@ -129,6 +159,64 @@ async function Contenido({ params }: PageProps<"/panel/alumnos/[id]">) {
               ))}
             </ul>
           </div>
+        )}
+      </Tarjeta>
+
+      <Tarjeta className="mt-3">
+        <h2 className="text-sm font-semibold text-texto-suave">Últimos entrenamientos</h2>
+        {entrenamientos.error ? (
+          <p role="alert" className="mt-1 text-error">
+            No pudimos cargar los entrenamientos. Probá recargar la página.
+          </p>
+        ) : entrenamientos.data.length === 0 ? (
+          <p className="mt-1 text-texto-tenue">
+            Todavía no hay entrenamientos registrados. Aparecen acá cuando el alumno los
+            carga desde su link.
+          </p>
+        ) : (
+          <ul className="mt-2 divide-y divide-borde">
+            {entrenamientos.data.map((e) => (
+              <li key={e.id} className="py-2.5">
+                <div className="flex justify-between gap-3">
+                  <span className="min-w-0 truncate font-medium">
+                    {(e.dia_id && nombreDia.get(e.dia_id)) || "Entrenamiento"}
+                  </span>
+                  <span className="shrink-0 text-sm text-texto-suave">
+                    {formatearFecha(e.fecha)}
+                  </span>
+                </div>
+                {e.notas && <p className="mt-0.5 text-sm text-texto-suave">“{e.notas}”</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Tarjeta>
+
+      <Tarjeta className="mt-3">
+        <h2 className="text-sm font-semibold text-texto-suave">Acceso del alumno</h2>
+        {alumno.estado === "baja" ? (
+          <p className="mt-1 text-texto-tenue">
+            Está dado de baja: su link no funciona hasta que lo reactives.
+          </p>
+        ) : enlacePortal ? (
+          <>
+            <p className="mt-1 mb-3 text-sm text-texto-suave">
+              Con este link ve su rutina y registra sus entrenamientos desde el celular,
+              sin crear cuenta ni contraseña.
+            </p>
+            <AccesoAlumno
+              enlace={enlacePortal}
+              enlaceWhatsApp={enlaceWhatsApp(
+                alumno.telefono,
+                `Hola ${alumno.nombre}, este es tu link de ${MARCA.nombre} para ver tu rutina y registrar tus entrenamientos: ${enlacePortal}`,
+              )}
+              regenerar={regenerarAcceso.bind(null, alumno.id)}
+            />
+          </>
+        ) : (
+          <p role="alert" className="mt-1 text-error">
+            No pudimos generar el link. Probá recargar la página.
+          </p>
         )}
       </Tarjeta>
 

@@ -109,6 +109,15 @@ export async function actualizarAlumno(
   redirect(`/panel/alumnos/${id}`);
 }
 
+/** Anula el link actual del alumno y genera uno nuevo. */
+export async function regenerarAcceso(id: string) {
+  const { supabase } = await requerirEntrenador();
+  if (!esUuid(id)) return;
+
+  await supabase.rpc("generar_acceso_alumno", { p_alumno_id: id });
+  refresh();
+}
+
 export async function cambiarEstado(id: string, estado: EstadoAlumno) {
   const { supabase } = await requerirEntrenador();
   if (!esUuid(id) || !ESTADOS.includes(estado)) return;
