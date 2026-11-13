@@ -3,32 +3,7 @@
 // verifican que un entrenador no pueda leer ni tocar datos de otro.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { PGlite } from "@electric-sql/pglite";
-
-const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
-const dirMigraciones = join(raiz, "supabase", "migrations");
-
-// Réplica mínima de lo que Supabase trae de fábrica: roles, auth.users,
-// auth.uid() y sus permisos por defecto (deliberadamente amplios).
-const ENTORNO_SUPABASE = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create schema auth;
-  create table auth.users (
-    id uuid primary key default gen_random_uuid(),
-    email text,
-    raw_user_meta_data jsonb default '{}'
-  );
-  create function auth.uid() returns uuid language sql stable as $$
-    select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
-  $$;
-  grant usage on schema auth, public to anon, authenticated;
-  alter default privileges in schema public grant all on tables to anon, authenticated;
-  alter default privileges in schema public grant execute on functions to anon, authenticated;
-`;
+import { crearBase } from "./entorno.mjs";
 
 const TABLAS = [
   "entrenadores", "alumnos", "alumno_accesos", "ejercicios", "rutinas",
@@ -39,27 +14,10 @@ const TABLAS = [
 let db;
 const id = {}; // ids de las filas de prueba
 
-/** Ejecuta fn con la identidad de un entrenador (o como visitante anónimo). */
-async function como(usuario, fn) {
-  await db.exec(`set role ${usuario ? "authenticated" : "anon"}`);
-  await db.query(`select set_config('request.jwt.claim.sub', $1, false)`, [usuario ?? ""]);
-  try {
-    return await fn();
-  } finally {
-    await db.exec(`reset role`);
-    await db.query(`select set_config('request.jwt.claim.sub', '', false)`);
-  }
-}
-
-const filas = async (sql, params) => (await db.query(sql, params)).rows;
-const uno = async (sql, params) => (await filas(sql, params))[0];
+let como, filas, uno;
 
 before(async () => {
-  db = new PGlite();
-  await db.exec(ENTORNO_SUPABASE);
-  for (const archivo of readdirSync(dirMigraciones).sort()) {
-    await db.exec(readFileSync(join(dirMigraciones, archivo), "utf8"));
-  }
+  ({ db, como, filas, uno } = await crearBase());
 
   // Dos entrenadores se registran.
   id.ana = (await uno(
@@ -72,7 +30,7 @@ before(async () => {
   // Ejercicio de la biblioteca global.
   id.ejGlobal = (await uno(
     `insert into public.ejercicios (entrenador_id, nombre)
-     values (null, 'Sentadilla') returning id`)).id;
+     values (null, 'Ejercicio global de prueba') returning id`)).id;
 
   // Ana carga datos en todas las tablas, como lo haría desde la app.
   await como(id.ana, async () => {
@@ -157,9 +115,9 @@ test("Beto no ve ningún dato de Ana", async () => {
         : f.entrenador_id !== id.beto);
       assert.deepEqual(ajenas, [], `Beto ve filas ajenas en ${t}`);
     }
-    // Ve su propia fila y el ejercicio global, nada más.
+    // Ve su propia fila y la biblioteca global, nada más.
     assert.equal((await filas(`select 1 from public.entrenadores`)).length, 1);
-    assert.equal((await filas(`select 1 from public.ejercicios`)).length, 1);
+    assert.ok((await filas(`select 1 from public.ejercicios`)).length > 50);
   });
 });
 
@@ -334,6 +292,6 @@ test("borrar la cuenta de un entrenador elimina todos sus datos", async () => {
     assert.equal(n, 0, t);
   }
   // Lo global y lo de Beto siguen ahí.
-  assert.equal((await uno(`select count(*)::int as n from public.ejercicios where entrenador_id is null`)).n, 1);
+  assert.ok((await uno(`select count(*)::int as n from public.ejercicios where entrenador_id is null`)).n > 50);
   assert.equal((await uno(`select count(*)::int as n from public.entrenadores`)).n, 1);
 });

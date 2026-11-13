@@ -61,6 +61,17 @@
     color: #fff;
   }
 
+  /* Al imprimir o guardar como PDF, el fondo es papel blanco. */
+  @media print {
+    html {
+      color-scheme: light;
+    }
+
+    body {
+      background: #fff;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
